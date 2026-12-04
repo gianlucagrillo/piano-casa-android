@@ -11,7 +11,9 @@ This repository is only a thin native shell. The real app is the web page in
 This app adds:
 
 - a full-screen WebView that loads `https://gianlucagrillo.github.io/piano-casa/?app=android`;
-- the `AndroidHaptics` JavaScript bridge (`ramp`, `hit(1|2|3)`, `tick`, `cancel`);
+- the `AndroidHaptics` JavaScript bridge (`ramp`, `hit(1|2|3)`, `tick`, `cancel`, and `appVersion()`,
+  the installed build, used by the page to offer updates);
+- links outside the page (the APK, GitHub) open in the browser, which downloads the update;
 - block notifications (`BlockScheduler.kt`);
 - the `pianocasa://connect#TOKEN` deep link, which passes the sync token from Chrome to the app.
 

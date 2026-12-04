@@ -2,6 +2,7 @@ package it.gianlucagrillo.pianocasa
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -12,6 +13,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -41,7 +43,15 @@ class MainActivity : Activity() {
             cacheMode = WebSettings.LOAD_DEFAULT
         }
         web.isHapticFeedbackEnabled = false
-        web.webViewClient = WebViewClient()
+        web.webViewClient = object : WebViewClient() {
+            // I link fuori dall'app (APK, GitHub…) si aprono nel browser, che scarica l'aggiornamento.
+            override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
+                val u = req.url
+                if (u.host == "gianlucagrillo.github.io" && u.path?.startsWith("/piano-casa") == true) return false
+                try { startActivity(Intent(Intent.ACTION_VIEW, u)) } catch (_: ActivityNotFoundException) {}
+                return true
+            }
+        }
         web.webChromeClient = WebChromeClient()
         web.addJavascriptInterface(Haptics(this), "AndroidHaptics")
         setContentView(web)
@@ -87,7 +97,7 @@ class MainActivity : Activity() {
     }
 
     /** Vibrazione con intensità regolabile, chiamata dalla pagina. */
-    class Haptics(ctx: Context) {
+    class Haptics(private val ctx: Context) {
         private val vib: Vibrator = if (Build.VERSION.SDK_INT >= 31)
             (ctx.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
         else @Suppress("DEPRECATION") (ctx.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator)
@@ -122,6 +132,13 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun cancel() { vib.cancel() }
+
+        /** La build installata (versionCode = numero della build su GitHub), per proporre gli aggiornamenti. */
+        @JavascriptInterface
+        fun appVersion(): Int = try {
+            val pi = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+            if (Build.VERSION.SDK_INT >= 28) pi.longVersionCode.toInt() else @Suppress("DEPRECATION") pi.versionCode
+        } catch (_: Exception) { 0 }
     }
 
     companion object {
