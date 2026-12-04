@@ -29,12 +29,14 @@ This app adds:
 
 1. **Do not change the application id** `it.gianlucagrillo.pianocasa` or the signing key alias.
    Phones could no longer update the installed app.
-2. Notification times must match `blockStartHour()` in the web app:
-   - 07:00 every day ("morning");
+2. Block notification times must match `blockStartHour()` in the web app:
    - 10:00 on Saturday ("weekend");
    - 18:00 every day ("evening").
 
-   If one side changes, change the other.
+   If one side changes, change the other. Sleep-plan reminders run at fixed times instead
+   (4 Dec 2026): 07:30 wake-up and weigh-in ("morning"; the morning block itself appears at
+   07:00), 20:30 melatonin and mental dump ("melatonin"), 22:15 wind-down ("winddown"; the
+   `notte` block appears at 22:00).
 3. Keep exact alarms (`setExactAndAllowWhileIdle`). Reschedule after boot, app update, time
    change and on every resume, because inexact alarms arrive late or never.
 4. Notification texts are in English and short.
