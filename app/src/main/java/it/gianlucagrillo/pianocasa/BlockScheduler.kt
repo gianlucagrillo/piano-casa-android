@@ -59,7 +59,8 @@ object BlockScheduler {
         val (title, text) = when (kind) {
             "morning" -> "Good morning" to "Weigh in before drinking or eating"
             "weekend" -> "Weekend chores are here" to (null as String?)
-            "melatonin" -> "Melatonin" to "Now, then 5 minutes to write tomorrow down"
+            // la melatonina tornerà nel testo quando ci sarà (per ora solo lo scarico mentale)
+            "melatonin" -> "Mental dump" to "5 minutes to write tomorrow down"
             "winddown" -> "Wind down" to "Lights low, phone away from the bed"
             else -> "Good evening" to "You have something to do"
         }
