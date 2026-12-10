@@ -37,7 +37,7 @@ This app adds:
 
    If one side changes, change the other. Sleep-plan reminders run at fixed times instead
    (4 Dec 2026): 07:30 wake-up and weigh-in ("morning"; the morning block itself appears at
-   07:00), 20:30 melatonin and mental dump ("melatonin"), 22:15 wind-down ("winddown"; the
+   07:00), 21:00 melatonin and mental dump ("melatonin"; 20:30 until 10 Dec 2026), 22:15 wind-down ("winddown"; the
    `notte` block appears at 22:00).
 3. Keep exact alarms (`setExactAndAllowWhileIdle`). Reschedule after boot, app update, time
    change and on every resume, because inexact alarms arrive late or never.

@@ -14,7 +14,7 @@ import java.util.Calendar
  * Notifiche all'attivazione dei blocchi: ogni giorno alle 18:00 (sera), il sabato anche alle 10:00 (faccende).
  * Gli orari sono gli stessi della pagina (EVENING_HOUR = 18, sabato 10; la domenica le faccende sono alle 18).
  * Promemoria del piano sonno (4 dic 2026), a orari fissi invece che all'apertura di un blocco:
- * 7:30 sveglia e pesata, 20:30 melatonina e scarico mentale, 22:15 luci basse e telefono lontano.
+ * 7:30 sveglia e pesata, 21:00 melatonina e scarico mentale (dalle 20:30, 10 dic 2026: dopo cena), 22:15 luci basse e telefono lontano.
  */
 object BlockScheduler {
     private const val CHANNEL = "blocks"
@@ -28,7 +28,7 @@ object BlockScheduler {
             out += at(day, 7, 30) to "morning"
             if (wd == Calendar.SATURDAY) out += at(day, 10) to "weekend"
             out += at(day, 18) to "evening"
-            out += at(day, 20, 30) to "melatonin"
+            out += at(day, 21) to "melatonin"
             out += at(day, 22, 15) to "winddown"
         }
         return out
